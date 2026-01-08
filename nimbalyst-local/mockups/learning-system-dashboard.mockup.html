@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claude Code for Product Managers - Learning Dashboard</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'SF Mono', 'Monaco', 'Courier New', monospace;
+      background: #0f0f0f;
+      color: #e5e5e5;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #1a1a1a 0%, #0f0f0f 100%);
+      border-bottom: 2px solid #1DD3B0;
+      padding: 30px 0;
+      margin-bottom: 40px;
+    }
+
+    .header-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: #1DD3B0;
+      margin-bottom: 10px;
+      line-height: 1.1;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: #a0a0a0;
+      font-weight: 400;
+    }
+
+    /* Progress Overview */
+    .progress-overview {
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 12px;
+      padding: 30px;
+      margin-bottom: 40px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    .progress-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 25px;
+      margin-top: 20px;
+    }
+
+    .stat-card {
+      background: #0f0f0f;
+      border: 1px solid rgba(29, 211, 176, 0.3);
+      border-radius: 8px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: #1DD3B0;
+      margin-bottom: 5px;
+    }
+
+    .stat-label {
+      color: #a0a0a0;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .overall-progress {
+      width: 100%;
+      height: 12px;
+      background: #0f0f0f;
+      border-radius: 6px;
+      overflow: hidden;
+      margin-top: 15px;
+    }
+
+    .overall-progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #1DD3B0 0%, #FF5856 100%);
+      width: 35%;
+      transition: width 0.3s ease;
+    }
+
+    /* Level Sections */
+    .level-section {
+      margin-bottom: 50px;
+    }
+
+    .level-header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 25px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid #2a2a2a;
+    }
+
+    .level-number {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, #1DD3B0 0%, #17b396 100%);
+      color: #0f0f0f;
+      font-size: 1.5rem;
+      font-weight: 900;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .level-info {
+      flex: 1;
+    }
+
+    .level-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 5px;
+    }
+
+    .level-description {
+      color: #a0a0a0;
+      font-size: 1rem;
+    }
+
+    /* Module Grid */
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 20px;
+    }
+
+    /* Module Card */
+    .module-card {
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 10px;
+      padding: 25px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .module-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #1DD3B0 0%, #FF5856 100%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .module-card:hover {
+      border-color: #1DD3B0;
+      transform: translateY(-4px);
+      box-shadow: 0 8px 16px rgba(29, 211, 176, 0.2);
+    }
+
+    .module-card:hover::before {
+      opacity: 1;
+    }
+
+    .module-card.completed {
+      border-color: rgba(29, 211, 176, 0.5);
+      background: rgba(29, 211, 176, 0.05);
+    }
+
+    .module-card.completed::before {
+      opacity: 1;
+      background: #1DD3B0;
+    }
+
+    .module-card.in-progress {
+      border-color: rgba(255, 88, 86, 0.5);
+      background: rgba(255, 88, 86, 0.05);
+    }
+
+    .module-card.in-progress::before {
+      opacity: 1;
+      background: #FF5856;
+    }
+
+    .module-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 15px;
+    }
+
+    .module-id {
+      font-size: 0.85rem;
+      color: #1DD3B0;
+      font-weight: 800;
+      background: rgba(29, 211, 176, 0.1);
+      border: 1px solid rgba(29, 211, 176, 0.3);
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+
+    .module-status {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 800;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #666;
+    }
+
+    .module-card.completed .status-dot {
+      background: #1DD3B0;
+    }
+
+    .module-card.in-progress .status-dot {
+      background: #FF5856;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .module-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .module-description {
+      color: #a0a0a0;
+      font-size: 0.9rem;
+      margin-bottom: 15px;
+      line-height: 1.5;
+    }
+
+    .module-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 15px;
+      border-top: 1px solid #2a2a2a;
+    }
+
+    .module-time {
+      color: #888;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .start-button {
+      background: #FF5856;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .start-button:hover {
+      background: #ff6e6c;
+      transform: scale(1.05);
+    }
+
+    .module-card.completed .start-button {
+      background: #1DD3B0;
+    }
+
+    .module-card.completed .start-button:hover {
+      background: #24e6c1;
+    }
+
+    /* Command Display */
+    .command-display {
+      background: #0f0f0f;
+      border: 1px solid rgba(29, 211, 176, 0.3);
+      border-radius: 6px;
+      padding: 10px 15px;
+      margin-top: 15px;
+      font-family: 'JetBrains Mono', 'Courier New', monospace;
+      font-size: 0.85rem;
+      color: #1DD3B0;
+      font-weight: 600;
+    }
+
+    .command-display::before {
+      content: '$ ';
+      color: #FF5856;
+      font-weight: 900;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 60px;
+      padding-top: 30px;
+      border-top: 1px solid #2a2a2a;
+      text-align: center;
+      color: #666;
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: #1DD3B0;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    footer a:hover {
+      color: #FF5856;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 1.8rem;
+      }
+
+      .modules-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .progress-stats {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <h1>Claude Code for Product Managers</h1>
+      <p class="subtitle">Interactive learning system - Master AI-powered product management</p>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Progress Overview -->
+    <div class="progress-overview">
+      <h2 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 10px;">Your Learning Progress</h2>
+      <div class="overall-progress">
+        <div class="overall-progress-bar"></div>
+      </div>
+      <div class="progress-stats">
+        <div class="stat-card">
+          <div class="stat-number">7</div>
+          <div class="stat-label">Completed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">1</div>
+          <div class="stat-label">In Progress</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">9</div>
+          <div class="stat-label">Remaining</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">185</div>
+          <div class="stat-label">Minutes Total</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Level 1: Foundation -->
+    <div class="level-section">
+      <div class="level-header">
+        <div class="level-number">1</div>
+        <div class="level-info">
+          <h2 class="level-title">Foundation</h2>
+          <p class="level-description">Core Claude Code mechanics</p>
+        </div>
+      </div>
+      <div class="modules-grid">
+        <!-- Module 1.1 - Completed -->
+        <div class="module-card completed">
+          <div class="module-header">
+            <span class="module-id">MODULE 1.1</span>
+            <span class="module-status">
+              <span class="status-dot"></span>
+              Completed
+            </span>
+          </div>
+          <h3 class="module-title">Welcome</h3>
+          <p class="module-description">Introduction to Claude Code</p>
+          <div class="module-meta">
+            <span class="module-time">⏱ 10 minutes</span>
+            <button class="start-button">Review</button>
+          </div>
+          <div class="command-display">/start-1-1</div>
+        </div>
+
+        <!-- Module 1.2 - Completed -->
+        <div class="module-card completed">
+          <div class="module-header">
+            <span class="module-id">MODULE 1.2</span>
+            <span class="module-status">
+              <span class="status-dot"></span>
+              Completed
+            </span>
+          </div>
+          <h3 class="module-title">Visualizing Files</h3>
+          <p class="module-description">Set up your visual workspace</p>
+          <div class="module-meta">
+            <span class="module-time">⏱ 15 minutes</span>
+            <button class="start-button">Review</button>
+          </div>
+          <div class="command-display">/start-1-2</div>
+        </div>
+
+        <!-- Module 1.3 - In Progress -->
+        <div class="module-card in-progress">
+          <div class="module-header">
+            <span class="module-id">MODULE 1.3</span>
+            <span class="module-status">
+              <span class="status-dot"></span>
+              In Progress
+            </span>
+          </div>
+          <h3 class="module-title">First Tasks</h3>
+          <p class="module-description">Reading files, transforming content, and using output styles</p>
+          <div class="module-meta">
+            <span class="module-time">⏱ 25 minutes</span>
+            <button class="start-button">Continue</button>
+          </div>
+          <div class="command-display">/start-1-3</div>
+        </div>
+
+        <!-- Module 1.4 - Not Started -->
+        <div class="module-card">
+          <div class="module-header">
+            <span class="module-id">MODULE 1.4</span>
+            <span class="module-status">
+              <span class="status-dot"></span>
+              Not Started
+            </span>
+          </div>
+          <h3 class="module-title">Agents</h3>
+          <p class="module-description">Clone Claude to work in parallel</p>
+          <div class="module-meta">
+            <span class="module-time">⏱ 20 minutes</span>
+            <button class="start-button">Start</button>
+          </div>
+          <div class="command-display">/start-1-4</div>
+        </div>
+
+        <!-- Module 1.5 -->
+        <div class="module-card">
+          <div class="module-header">
+            <span class="module-id">MODULE 1.5</span>
+            <span class="module-status">
+              <span class="status-dot"></span>
+              Not Started
+            </span>
+          </div>
+          <h3 class="module-title">Custom Sub-agents</h3>
+          <p class="module-description">Create specialized agents with custom personas</p>
+          <div class="module-meta">
+            <span class="module-time">⏱ 15 minutes</span>
+            <button class="start-button">Start</button>
+          </div>
+          <div class="command-display">/start-1-5</div>
+        </div>
+
+        <!-- Module 1.6 -->
+        <div class="module-card">
+          <div class="module-header">
+            <span class="module-id">MODULE 1.6</span>
+            <span class="module-status">
+              <span class="status-dot"></span>
+              Not Started
+            </span>
+          </div>
+          <h3 class="module-title">Project Memory</h3>
+          <p class="module-description">Using CLAUDE.md for project context</p>
+          <div class="module-meta">
+            <span class="module-time">⏱ 15 minutes</span>
+            <button class="start-button">Start</button>
+          </div>
+          <div class="command-display">/start-1-6</div>
+        </div>
+
+        <!-- Module 1.7 -->
+        <div class="module-card">
+          <div class="module-header">
+            <span class="module-id">MODULE 1.7</span>
+            <span class="module-status">
+              <span class="status-dot"></span>
+              Not Started
+            </span>
+          </div>
+          <h3 class="module-title">Claude Code Navigation</h3>
+          <p class="module-description">Navigation skills and keyboard shortcuts</p>
+          <div class="module-meta">
+            <span class="module-time">⏱ 15 minutes</span>
+            <button class="start-button">Start</button>
+          </div>
+          <div class="command-display">/start-1-7</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Level 2: PM Workflows -->
+    <div class="level-section">
+      <div class="level-header">
+        <div class="level-number" style="background: linear-gradient(135deg, #FF5856 0%, #e64644 100%);">2</div>
+        <div class="level-info">
+          <h2 class="level-title">PM Workflows</h2>
+          <p class="level-description">Real Product Management tasks</p>
+        </div>
+      </div>
+      <div class="modules-grid">
+        <!-- Module 2.1 -->
+        <div class="module-card">
+          <div class="module-header">
+            <span class="module-id">MODULE 2.1</span>
+            <span class="module-status">
+              <span class="status-dot"></span>
+              Locked
+            </span>
+          </div>
+          <h3 class="module-title">Write a PRD</h3>
+          <p class="module-description">Creating Product Requirements Documents</p>
+          <div class="module-meta">
+            <span class="module-time">⏱ 30 minutes</span>
+            <button class="start-button" disabled style="opacity: 0.5; cursor: not-allowed;">Start</button>
+          </div>
+          <div class="command-display">/start-2-1</div>
+        </div>
+
+        <!-- Module 2.2 -->
+        <div class="module-card">
+          <div class="module-header">
+            <span class="module-id">MODULE 2.2</span>
+            <span class="module-status">
+              <span class="status-dot"></span>
+              Locked
+            </span>
+          </div>
+          <h3 class="module-title">Analyze Data</h3>
+          <p class="module-description">Working with data and analytics</p>
+          <div class="module-meta">
+            <span class="module-time">⏱ 25 minutes</span>
+            <button class="start-button" disabled style="opacity: 0.5; cursor: not-allowed;">Start</button>
+          </div>
+          <div class="command-display">/start-2-2</div>
+        </div>
+
+        <!-- Module 2.3 -->
+        <div class="module-card">
+          <div class="module-header">
+            <span class="module-id">MODULE 2.3</span>
+            <span class="module-status">
+              <span class="status-dot"></span>
+              Locked
+            </span>
+          </div>
+          <h3 class="module-title">Product Strategy</h3>
+          <p class="module-description">Strategic planning and prioritization</p>
+          <div class="module-meta">
+            <span class="module-time">⏱ 30 minutes</span>
+            <button class="start-button" disabled style="opacity: 0.5; cursor: not-allowed;">Start</button>
+          </div>
+          <div class="command-display">/start-2-3</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Level 3: Nano Banana -->
+    <div class="level-section">
+      <div class="level-header">
+        <div class="level-number" style="background: linear-gradient(135deg, #FFD93D 0%, #e6c335 100%); color: #0f0f0f;">3</div>
+        <div class="level-info">
+          <h2 class="level-title">Nano Banana</h2>
+          <p class="level-description">AI Image Generation with Gemini 3 Pro</p>
+        </div>
+      </div>
+      <div class="modules-grid">
+        <!-- Module 3.1.1 -->
+        <div class="module-card">
+          <div class="module-header">
+            <span class="module-id">MODULE 3.1.1</span>
+            <span class="module-status">
+              <span class="status-dot"></span>
+              Locked
+            </span>
+          </div>
+          <h3 class="module-title">Welcome & First Generation</h3>
+          <p class="module-description">Set up your API key and generate your first image</p>
+          <div class="module-meta">
+            <span class="module-time">⏱ 10 minutes</span>
+            <button class="start-button" disabled style="opacity: 0.5; cursor: not-allowed;">Start</button>
+          </div>
+          <div class="command-display">/start-3-1-1</div>
+        </div>
+
+        <!-- Module 3.1.2 -->
+        <div class="module-card">
+          <div class="module-header">
+            <span class="module-id">MODULE 3.1.2</span>
+            <span class="module-status">
+              <span class="status-dot"></span>
+              Locked
+            </span>
+          </div>
+          <h3 class="module-title">Understanding the Basics</h3>
+          <p class="module-description">Learn about parameters, aspect ratios, resolution, and iteration</p>
+          <div class="module-meta">
+            <span class="module-time">⏱ 15 minutes</span>
+            <button class="start-button" disabled style="opacity: 0.5; cursor: not-allowed;">Start</button>
+          </div>
+          <div class="command-display">/start-3-1-2</div>
+        </div>
+
+        <!-- Module 3.1.3 -->
+        <div class="module-card">
+          <div class="module-header">
+            <span class="module-id">MODULE 3.1.3</span>
+            <span class="module-status">
+              <span class="status-dot"></span>
+              Locked
+            </span>
+          </div>
+          <h3 class="module-title">Consistency & Style</h3>
+          <p class="module-description">Master the Golden Rules of prompting, reference images, and variants</p>
+          <div class="module-meta">
+            <span class="module-time">⏱ 20 minutes</span>
+            <button class="start-button" disabled style="opacity: 0.5; cursor: not-allowed;">Start</button>
+          </div>
+          <div class="command-display">/start-3-1-3</div>
+        </div>
+
+        <!-- Module 3.1.4 -->
+        <div class="module-card">
+          <div class="module-header">
+            <span class="module-id">MODULE 3.1.4</span>
+            <span class="module-status">
+              <span class="status-dot"></span>
+              Locked
+            </span>
+          </div>
+          <h3 class="module-title">Building Your Style Database</h3>
+          <p class="module-description">Build a reusable library of styles and learn to extract styles from any image</p>
+          <div class="module-meta">
+            <span class="module-time">⏱ 20 minutes</span>
+            <button class="start-button" disabled style="opacity: 0.5; cursor: not-allowed;">Start</button>
+          </div>
+          <div class="command-display">/start-3-1-4</div>
+        </div>
+
+        <!-- Module 3.2.1 -->
+        <div class="module-card">
+          <div class="module-header">
+            <span class="module-id">MODULE 3.2.1</span>
+            <span class="module-status">
+              <span class="status-dot"></span>
+              Locked
+            </span>
+          </div>
+          <h3 class="module-title">Users & Product Visuals</h3>
+          <p class="module-description">Create personas, journey maps, wireframes, and lifestyle shots for product pitches</p>
+          <div class="module-meta">
+            <span class="module-time">⏱ 25 minutes</span>
+            <button class="start-button" disabled style="opacity: 0.5; cursor: not-allowed;">Start</button>
+          </div>
+          <div class="command-display">/start-3-2-1</div>
+        </div>
+
+        <!-- Module 3.2.2 -->
+        <div class="module-card">
+          <div class="module-header">
+            <span class="module-id">MODULE 3.2.2</span>
+            <span class="module-status">
+              <span class="status-dot"></span>
+              Locked
+            </span>
+          </div>
+          <h3 class="module-title">Strategy & Architecture Visuals</h3>
+          <p class="module-description">Create system architecture diagrams, prioritization matrices, and product roadmaps</p>
+          <div class="module-meta">
+            <span class="module-time">⏱ 20 minutes</span>
+            <button class="start-button" disabled style="opacity: 0.5; cursor: not-allowed;">Start</button>
+          </div>
+          <div class="command-display">/start-3-2-2</div>
+        </div>
+
+        <!-- Module 3.2.3 -->
+        <div class="module-card">
+          <div class="module-header">
+            <span class="module-id">MODULE 3.2.3</span>
+            <span class="module-status">
+              <span class="status-dot"></span>
+              Locked
+            </span>
+          </div>
+          <h3 class="module-title">Marketing & Launch Assets</h3>
+          <p class="module-description">Create app store graphics, social ads, and launch announcement visuals</p>
+          <div class="module-meta">
+            <span class="module-time">⏱ 20 minutes</span>
+            <button class="start-button" disabled style="opacity: 0.5; cursor: not-allowed;">Start</button>
+          </div>
+          <div class="command-display">/start-3-2-3</div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>© 2026 Carl Vellotti. Licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank">CC BY-NC-ND 4.0</a></p>
+      <p style="margin-top: 10px; color: #888;">
+        <a href="https://github.com/carlvellotti/claude-code-pm-course" target="_blank">View on GitHub</a> |
+        <a href="https://ccforpms.com" target="_blank">Visit Website</a>
+      </p>
+    </footer>
+  </div>
+</body>
+</html>

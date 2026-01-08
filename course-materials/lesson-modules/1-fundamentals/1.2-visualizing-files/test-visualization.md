@@ -2,7 +2,7 @@
 
 This file was created by Claude Code!
 
-You should be able to see this file appear in Obsidian's sidebar on the left.
+You should be able to see this file appear in your editor's sidebar.
 
 **Why this matters for PM work:**
 - See PRDs as they're being written

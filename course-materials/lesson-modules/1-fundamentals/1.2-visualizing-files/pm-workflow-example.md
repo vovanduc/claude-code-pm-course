@@ -4,14 +4,14 @@ Imagine this typical PM workflow:
 
 **Morning:**
 - Ask Claude to summarize yesterday's meeting notes
-- Watch the summary file appear in Obsidian
+- Watch the summary file appear in your editor
 - Read it, make edits if needed
 - Share with team
 
 **Afternoon:**
 - Ask Claude to draft a PRD from user research
 - See the PRD appear in real-time
-- Review it in Obsidian while chatting with Claude
+- Review it while chatting with Claude
 - Ask for revisions: "Make section 3 more technical"
 - Watch the changes happen live
 

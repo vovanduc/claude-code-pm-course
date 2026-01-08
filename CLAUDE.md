@@ -44,12 +44,12 @@ All module definitions live in `course-materials/course-structure.json`. This fi
 
 To add a new module or reorder existing ones:
 
-1. **Edit `course-materials/course-structure.json`** - Add/move module definition
+1. **Edit ****`course-materials/course-structure.json`** - Add/move module definition
 2. **Create the new module folder and files** (if adding a new module)
 3. **Done!** Everything else updates automatically:
-   - Slash commands route correctly (they're all identical)
-   - Teaching scripts reference the correct "next" module (they read the config)
-   - Website navigation updates (generated from config at build time)
+  - Slash commands route correctly (they're all identical)
+  - Teaching scripts reference the correct "next" module (they read the config)
+  - Website navigation updates (generated from config at build time)
 
 **No need to:**
 - ❌ Rename folders
@@ -87,20 +87,20 @@ This is an interactive course repository. The user (or students) will guide what
 **When You Update Course Content:**
 
 1. **Make your changes** to files in course-materials/
-   - Edit modules in `course-materials/lesson-modules/`
-   - Update company context in `course-materials/company-context/`
-   - Modify agents in `course-materials/.claude/agents/`
-   - etc.
+  - Edit modules in `course-materials/lesson-modules/`
+  - Update company context in `course-materials/company-context/`
+  - Modify agents in `course-materials/.claude/agents/`
+  - etc.
 
 2. **Commit and push to main:**
-   ```bash
+```bash
    git add -A
    git commit -m "Update Module 1.3 with new examples"
    git push origin main
-   ```
+```
 
 3. **Create a new release:**
-   ```bash
+```bash
    # Run the release script with new version number
    ./scripts/create-release.sh v1.0.1
 
@@ -108,14 +108,14 @@ This is an interactive course repository. The user (or students) will guide what
    gh release create v1.0.1 releases/complete-course.zip \
      --title "v1.0.1 - Updated Module 1.3" \
      --notes "- Fixed typos in Module 1.3\n- Added new examples to Module 2.1"
-   ```
+```
 
 4. **Update the website (if needed):**
-   - The homepage shows "Latest: v1.0.0"
-   - Update this in `website/pages/index.mdx` line 128:
-   ```markdown
+  - The homepage shows "Latest: v1.0.0"
+  - Update this in `website/pages/index.mdx` line 128:
+```markdown
    **👉 [Download Course Materials](...latest/download/complete-course.zip)** - Get the complete course (Latest: v1.0.1)
-   ```
+```
 
 **How GitHub Releases Works:**
 - `/releases/latest/download/complete-course.zip` - Always points to the most recent release
@@ -294,7 +294,7 @@ All course example files MUST use `.md` extension (not `.txt`) because:
 - Release artifacts (releases/, *.zip)
 - Build outputs (node_modules/)
 - Most .json files (except package.json, tsconfig.json)
-- Most .png files (except website/public/**/*.png)
+- Most .png files (except website/public/*\*/*.png)
 
 **Branch:**
 Main branch is `main` - use this for pull requests.
